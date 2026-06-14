@@ -19,6 +19,8 @@
     "start": "nodemon index.js"
   },
   "dependencies": {
+    "@cacheable/node-cache": "^3.0.1",
+    "axios": "^1.17.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1"
