@@ -1,10 +1,10 @@
 import axios from "axios";
 import "dotenv/config";
 
-const apiFootBallService = async (pathName) => {
+const apiFootBallService = async (pathName, id) => {
   var config = {
     method: "get",
-    url: `https://v3.football.api-sports.io/${pathName}`,
+    url: `https://v3.football.api-sports.io/${pathName}?id=${id}`,
     headers: {
       "x-apisports-key": process.env.API_FOOTBALL_KEY,
     },
