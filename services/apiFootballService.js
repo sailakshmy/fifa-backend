@@ -1,10 +1,19 @@
 import axios from "axios";
 import "dotenv/config";
 
-const apiFootBallService = async (pathName, id) => {
+const apiFootBallService = async (pathName, id, season) => {
+  const baseUrl = `https://v3.football.api-sports.io/${pathName}`;
+  let url = baseUrl;
+  if (id && season) {
+    url = `${baseUrl}?id=${id}&season=${season}`;
+  } else if (!id && season) {
+    url = `${baseUrl}?season=${season}`;
+  } else if (id && !season) {
+    url = `${baseUrl}?id=${id}`;
+  }
   var config = {
     method: "get",
-    url: `https://v3.football.api-sports.io/${pathName}?id=${id}`,
+    url,
     headers: {
       "x-apisports-key": process.env.API_FOOTBALL_KEY,
     },
@@ -16,15 +25,6 @@ const apiFootBallService = async (pathName, id) => {
   } catch (e) {
     console.log("Error in apiFootballService", e);
   }
-
-  //   return axios(config)
-  //     .then(function (response) {
-  //       //   console.log(JSON.stringify(response.data));
-  //       return response.data;
-  //     })
-  // catch(function (error) {
-  //   console.log(error);
-  // });
 };
 
 export default apiFootBallService;
